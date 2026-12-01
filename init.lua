@@ -39,6 +39,7 @@ vim.filetype.add({
         vert = "glsl",
         frag = "glsl",
         comp = "glsl",
+        xaml = "xml",
     },
 })
 
@@ -184,6 +185,7 @@ require("lazy").setup({
     },
     {
         "nvim-treesitter/nvim-treesitter",
+        lazy = false,
         build = ":TSUpdate",
         main = "nvim-treesitter",
         dependencies = {
@@ -222,6 +224,23 @@ require("lazy").setup({
                 },
             },
         },
+        config = function(_, opts)
+            local parser_configs =
+            require("nvim-treesitter.parsers").get_parser_configs()
+
+            parser_configs.fsharp = {
+                install_info = {
+                    url = "https://github.com/ionide/tree-sitter-fsharp",
+                    branch = "main",
+                    files = { "src/scanner.c", "src/parser.c" },
+                    location = "fsharp",
+                },
+                requires_generate_from_grammar = false,
+                filetype = "fsharp",
+            }
+
+            require("nvim-treesitter.configs").setup(opts)
+        end,
     },
     {
         "neovim/nvim-lspconfig",
